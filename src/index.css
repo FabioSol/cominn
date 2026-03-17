@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--cominn-primary);
+  --color-secondary: var(--cominn-secondary);
+  --color-accent: var(--cominn-accent);
+  --color-accent-light: var(--cominn-accent-light);
+  --color-cyan: var(--cominn-cyan);
+  --color-g50: var(--g50);
+  --color-g100: var(--g100);
+  --color-g200: var(--g200);
+  --color-g300: var(--g300);
+  --color-g400: var(--g400);
+  --color-g500: var(--g500);
+  --color-g600: var(--g600);
+  --color-g700: var(--g700);
+  --color-g800: var(--g800);
+  --color-g900: var(--g900);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  :root {
+    --background: #fff;
+    --foreground: #0F172A;
+    --cominn-primary: #0A1628;
+    --cominn-secondary: #1B3A5C;
+    --cominn-accent: #2E8BC0;
+    --cominn-accent-light: #4DA8DA;
+    --cominn-cyan: #00D4AA;
+    --g50: #F8FAFC;
+    --g100: #F1F5F9;
+    --g200: #E2E8F0;
+    --g300: #CBD5E1;
+    --g400: #94A3B8;
+    --g500: #64748B;
+    --g600: #475569;
+    --g700: #334155;
+    --g800: #1E293B;
+    --g900: #0F172A;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+::selection {
+  background: rgba(46, 139, 192, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes waPulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+}
