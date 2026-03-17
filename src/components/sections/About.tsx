@@ -1,12 +1,13 @@
+import { Handshake, Lightbulb, Lock, BadgeCheck, Zap, Users, type LucideIcon } from "lucide-react"
 import { CominnLogoFullColor } from "../svg/CominnLogo"
 
-const values = [
-  { icon: "🤝", title: "Servicio", desc: "Satisfacción plena y oportuna" },
-  { icon: "💡", title: "Innovación", desc: "Investigación y mejora constante" },
-  { icon: "🔒", title: "Lealtad", desc: "Relaciones a largo plazo" },
-  { icon: "✅", title: "Honestidad", desc: "Principios y valores éticos" },
-  { icon: "⚡", title: "Productividad", desc: "Eficiencia en tiempo y recursos" },
-  { icon: "👥", title: "Trabajo en equipo", desc: "Colaboración integral" },
+const values: { icon: LucideIcon; title: string; desc: string }[] = [
+  { icon: Handshake, title: "Servicio", desc: "Satisfacción plena y oportuna" },
+  { icon: Lightbulb, title: "Innovación", desc: "Investigación y mejora constante" },
+  { icon: Lock, title: "Lealtad", desc: "Relaciones a largo plazo" },
+  { icon: BadgeCheck, title: "Honestidad", desc: "Principios y valores éticos" },
+  { icon: Zap, title: "Productividad", desc: "Eficiencia en tiempo y recursos" },
+  { icon: Users, title: "Trabajo en equipo", desc: "Colaboración integral" },
 ]
 
 export function About() {
@@ -30,7 +31,7 @@ export function About() {
                 key={v.title}
                 className="p-5 bg-g50 rounded-xl border border-g200 transition-all hover:border-accent hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)]"
               >
-                <div className="text-xl mb-2">{v.icon}</div>
+                <v.icon className="text-accent mb-2" size={20} />
                 <h4 className="font-bold text-g800 text-sm mb-1">{v.title}</h4>
                 <span className="text-g500 text-xs leading-relaxed">{v.desc}</span>
               </div>

@@ -1,36 +1,38 @@
-const services = [
+import { Monitor, Rocket, ShieldCheck, Globe, Radio, Lock, type LucideIcon } from "lucide-react"
+
+const services: { icon: LucideIcon; title: string; desc: string; items: string[] }[] = [
   {
-    icon: "💻",
+    icon: Monitor,
     title: "Soluciones de TI",
     desc: "Soluciones avanzadas que garantizan la actualización y competitividad de tu empresa.",
     items: ["Servidores (HPE, Dell, IBM)", "Virtualización (VMware, Citrix)", "Nubes privadas", "Desktop & Workstation"],
   },
   {
-    icon: "🚀",
+    icon: Rocket,
     title: "Innovación Digital",
     desc: "Herramientas y estrategias de innovación para impulsar tu organización.",
     items: ["Transformación digital", "Consultoría estratégica", "Optimización de procesos", "Metodologías avanzadas"],
   },
   {
-    icon: "🛡️",
+    icon: ShieldCheck,
     title: "Infraestructura & Soporte",
     desc: "Diseño, implementación y soporte integral de la infraestructura de TI.",
     items: ["Soporte multinivel 24/7", "Atención remota y en sitio", "Helpdesk dedicado", "Cobertura nacional"],
   },
   {
-    icon: "🌐",
+    icon: Globe,
     title: "Redes & Comunicaciones",
     desc: "Conectividad, WiFi empresarial y comunicaciones unificadas.",
     items: ["WiFi empresarial", "Cableado estructurado", "Videoconferencia", "Contact Centers"],
   },
   {
-    icon: "📡",
+    icon: Radio,
     title: "IoT & Telecomunicaciones",
     desc: "Consultoría en Internet de las Cosas y telecomunicación corporativa.",
     items: ["Consultoría IoT", "Marcación corta", "Comunicaciones punto a punto", "Reducción costos Telecom"],
   },
   {
-    icon: "🔒",
+    icon: Lock,
     title: "Seguridad & Gestión",
     desc: "Protección integral con las mejores prácticas del mercado.",
     items: ["Auditoría de redes", "Gestión de proyectos", "Confidencialidad de datos", "Administración de redes"],
@@ -55,7 +57,7 @@ export function Services() {
             key={svc.title}
             className="group bg-white rounded-2xl p-8 border border-g200 transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(0,0,0,0.1)] hover:border-accent"
           >
-            <div className="text-4xl mb-4 inline-block transition-transform group-hover:scale-[1.15]">{svc.icon}</div>
+            <svc.icon className="text-accent mb-4 inline-block transition-transform group-hover:scale-[1.15]" size={36} />
             <h3 className="text-lg font-bold text-g900 mb-3">{svc.title}</h3>
             <p className="text-g500 text-sm leading-relaxed mb-5">{svc.desc}</p>
             {svc.items.map((item) => (

@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Mail, Phone, Globe, MapPin, CircleCheck } from "lucide-react"
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false)
@@ -24,21 +25,21 @@ export function Contact() {
           </p>
 
           <div className="flex items-center gap-4 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-g50 flex items-center justify-center text-xl border border-g200">📧</div>
+            <div className="w-12 h-12 rounded-xl bg-g50 flex items-center justify-center border border-g200"><Mail className="text-accent" size={20} /></div>
             <div>
               <div className="text-xs text-g400 font-medium">Email</div>
               <div className="text-[15px] text-g800 font-semibold">contacto@cominn.mx</div>
             </div>
           </div>
           <div className="flex items-center gap-4 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-g50 flex items-center justify-center text-xl border border-g200">📞</div>
+            <div className="w-12 h-12 rounded-xl bg-g50 flex items-center justify-center border border-g200"><Phone className="text-accent" size={20} /></div>
             <div>
               <div className="text-xs text-g400 font-medium">Teléfono</div>
               <div className="text-[15px] text-g800 font-semibold">33-3352-7676</div>
             </div>
           </div>
           <div className="flex items-center gap-4 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-g50 flex items-center justify-center text-xl border border-g200">🌐</div>
+            <div className="w-12 h-12 rounded-xl bg-g50 flex items-center justify-center border border-g200"><Globe className="text-accent" size={20} /></div>
             <div>
               <div className="text-xs text-g400 font-medium">Web</div>
               <div className="text-[15px] text-g800 font-semibold">www.cominn.mx</div>
@@ -46,7 +47,7 @@ export function Contact() {
           </div>
 
           <div className="mt-8 p-6 bg-g50 rounded-2xl border border-g200">
-            <h4 className="font-bold text-g800 text-sm mb-4">📍 Oficinas</h4>
+            <h4 className="font-bold text-g800 text-sm mb-4 flex items-center gap-2"><MapPin className="text-accent" size={16} /> Oficinas</h4>
             <p className="text-g500 text-[13px] leading-relaxed mb-3">
               <strong className="text-g700">Jalisco:</strong> Padre Xavier Scheifler 759, Parques del Bosque, 45609, Tlaquepaque.
             </p>
@@ -95,8 +96,8 @@ export function Contact() {
             </div>
           ) : (
             <div className="bg-g50 rounded-[20px] py-20 px-10 border border-g200 text-center">
-              <div className="w-[72px] h-[72px] rounded-full bg-cyan/10 inline-flex items-center justify-center text-4xl mb-5">
-                ✅
+              <div className="w-[72px] h-[72px] rounded-full bg-cyan/10 inline-flex items-center justify-center mb-5">
+                <CircleCheck className="text-cyan" size={36} />
               </div>
               <h3 className="text-2xl font-bold text-g900 mb-3">¡Mensaje enviado!</h3>
               <p className="text-g500 text-[15px] mb-6">Nos pondremos en contacto contigo pronto.</p>
