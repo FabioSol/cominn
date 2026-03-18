@@ -40,8 +40,8 @@ export function About() {
         </div>
 
         <div>
-          <div className="bg-white rounded-3xl p-10 px-8 border border-g200 text-center mb-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-            <CominnLogoFullColor />
+          <div className="p-8 mb-6">
+            <CominnLogoFullColor width={320} height={250} />
           </div>
           <div
             className="rounded-[20px] p-10 relative overflow-hidden"
