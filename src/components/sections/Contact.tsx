@@ -1,16 +1,37 @@
 import { useState } from "react"
-import { Mail, Phone, Globe, MapPin, CircleCheck } from "lucide-react"
+import { Mail, Phone, Globe, MapPin } from "lucide-react"
+
+const WA_NUMBER = "523313278813"
 
 export function Contact() {
-  const [submitted, setSubmitted] = useState(false)
+  const [form, setForm] = useState({
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+    message: "",
+  })
 
-  const resetForm = () => {
-    setSubmitted(false)
+  const update = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }))
   }
 
   const handleSubmit = () => {
-    setSubmitted(true)
+    const lines = [
+      `Hola, me gustaría solicitar una cotización.`,
+      ``,
+      `*Nombre:* ${form.name}`,
+      form.company && `*Empresa:* ${form.company}`,
+      form.email && `*Email:* ${form.email}`,
+      form.phone && `*Teléfono:* ${form.phone}`,
+      form.message && `\n*Mensaje:*\n${form.message}`,
+    ].filter(Boolean).join("\n")
+
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`
+    window.open(url, "_blank")
   }
+
+  const inputClass = "w-full py-3.5 px-4 rounded-[10px] border-[1.5px] border-g200 text-[15px] outline-none transition-all bg-g50 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_rgba(46,139,192,0.1)] font-[inherit]"
 
   return (
     <section id="contacto" className="py-[120px] px-6 max-md:py-20 max-md:px-4 bg-white">
@@ -58,57 +79,34 @@ export function Contact() {
         </div>
 
         <div>
-          {!submitted ? (
-            <div className="bg-g50 rounded-[20px] p-10 border border-g200">
-              <h3 className="text-xl font-bold text-g900 mb-6">Solicita tu cotización</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                <input
-                  className="w-full py-3.5 px-4 rounded-[10px] border-[1.5px] border-g200 text-[15px] outline-none transition-all bg-g50 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_rgba(46,139,192,0.1)] font-[inherit]"
-                  placeholder="Nombre completo"
-                />
-                <input
-                  className="w-full py-3.5 px-4 rounded-[10px] border-[1.5px] border-g200 text-[15px] outline-none transition-all bg-g50 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_rgba(46,139,192,0.1)] font-[inherit]"
-                  placeholder="Empresa"
-                />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                <input
-                  type="email"
-                  className="w-full py-3.5 px-4 rounded-[10px] border-[1.5px] border-g200 text-[15px] outline-none transition-all bg-g50 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_rgba(46,139,192,0.1)] font-[inherit]"
-                  placeholder="Email"
-                />
-                <input
-                  className="w-full py-3.5 px-4 rounded-[10px] border-[1.5px] border-g200 text-[15px] outline-none transition-all bg-g50 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_rgba(46,139,192,0.1)] font-[inherit]"
-                  placeholder="Teléfono"
-                />
-              </div>
-              <textarea
-                rows={5}
-                className="w-full py-3.5 px-4 rounded-[10px] border-[1.5px] border-g200 text-[15px] outline-none transition-all bg-g50 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_rgba(46,139,192,0.1)] font-[inherit] resize-y mb-4"
-                placeholder="¿Cómo podemos ayudarte?"
-              />
-              <button
-                onClick={handleSubmit}
-                className="w-full py-4 px-8 bg-gradient-to-br from-accent to-accent-light text-white border-none rounded-xl text-base font-semibold cursor-pointer transition-all shadow-[0_4px_15px_rgba(46,139,192,0.3)] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(46,139,192,0.4)]"
-              >
-                Enviar solicitud →
-              </button>
+          <div className="bg-g50 rounded-[20px] p-10 border border-g200">
+            <h3 className="text-xl font-bold text-g900 mb-6">Solicita tu cotización</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <input className={inputClass} placeholder="Nombre completo" value={form.name} onChange={update("name")} />
+              <input className={inputClass} placeholder="Empresa" value={form.company} onChange={update("company")} />
             </div>
-          ) : (
-            <div className="bg-g50 rounded-[20px] py-20 px-10 border border-g200 text-center">
-              <div className="w-[72px] h-[72px] rounded-full bg-cyan/10 inline-flex items-center justify-center mb-5">
-                <CircleCheck className="text-cyan" size={36} />
-              </div>
-              <h3 className="text-2xl font-bold text-g900 mb-3">¡Mensaje enviado!</h3>
-              <p className="text-g500 text-[15px] mb-6">Nos pondremos en contacto contigo pronto.</p>
-              <button
-                onClick={resetForm}
-                className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-[10px] text-sm font-semibold bg-gradient-to-br from-accent to-accent-light text-white shadow-[0_4px_20px_rgba(46,139,192,0.3)] hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(46,139,192,0.45)] transition-all"
-              >
-                Enviar otro mensaje
-              </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <input type="email" className={inputClass} placeholder="Email" value={form.email} onChange={update("email")} />
+              <input className={inputClass} placeholder="Teléfono" value={form.phone} onChange={update("phone")} />
             </div>
-          )}
+            <textarea
+              rows={5}
+              className={`${inputClass} resize-y mb-4`}
+              placeholder="¿Cómo podemos ayudarte?"
+              value={form.message}
+              onChange={update("message")}
+            />
+            <button
+              onClick={handleSubmit}
+              disabled={!form.name.trim()}
+              className="w-full py-4 px-8 bg-[#25D366] text-white border-none rounded-xl text-base font-semibold cursor-pointer transition-all shadow-[0_4px_15px_rgba(37,211,102,0.25)] hover:bg-[#20C05C] hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(37,211,102,0.4)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center justify-center gap-2.5"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              Enviar por WhatsApp
+            </button>
+          </div>
         </div>
       </div>
     </section>

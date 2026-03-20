@@ -35,10 +35,9 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-[999] bg-white/97 backdrop-blur-[20px] border-b border-g200 transition-all duration-400 ${scrolled ? "shadow-[0_1px_12px_rgba(0,0,0,0.06)]" : ""}`}
     >
-      <div className="max-w-[1200px] mx-auto flex items-center justify-between h-[72px] px-6">
-        <a href="#inicio" className="flex items-center gap-2.5 text-[17px] font-extrabold text-g900 tracking-tight">
-          <CominnLogoSmall />
-          COMINN
+      <div className="max-w-[1200px] mx-auto flex items-center justify-between h-[72px]">
+        <a href="#inicio" className="flex items-center">
+          <CominnLogoSmall className="h-12 w-auto" />
         </a>
         <div className="flex gap-7 items-center">
           {links.map((link) => (

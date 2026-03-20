@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react"
 import { CominnLogoFullWhite } from "../svg/CominnLogo"
+import heroBg from "@/assets/backgrounds/hero.jpg"
 
 const stats = [
   { num: "9x", label: "Más rápida implementación" },
@@ -12,8 +13,14 @@ export function Hero() {
     <section
       id="inicio"
       className="min-h-screen flex items-center relative overflow-hidden pt-[120px] pb-20 px-6"
-      style={{ background: "linear-gradient(165deg, #0A1628 0%, #0D2137 50%, #0F2A45 100%)" }}
     >
+      {/* Background image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      />
+      {/* Dark overlay to keep text readable */}
+      <div className="absolute inset-0 bg-primary/85" />
       {/* Grid pattern */}
       <div
         className="absolute inset-0 opacity-[0.04]"
@@ -71,8 +78,8 @@ export function Hero() {
         </div>
 
         <div className="hidden lg:block">
-          <div className="bg-white/[0.04] rounded-[32px] p-12 px-8 border border-white/[0.08] backdrop-blur-[10px] flex justify-center">
-            <CominnLogoFullWhite />
+          <div className="p-12 px-8 flex justify-center">
+            <CominnLogoFullWhite width={420} height={330} />
           </div>
         </div>
       </div>
