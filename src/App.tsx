@@ -11,8 +11,13 @@ import { Footer } from "./components/sections/Footer"
 import { WhatsAppFloat } from "./components/sections/WhatsAppFloat"
 
 function App() {
+  const startDate = new Date("2026-03-20T00:00:00")
+  const now = new Date()
+  const daysPassed = Math.max(0, Math.floor((now.getTime() - startDate.getTime()) / 86_400_000))
+  const opacity = Math.max(0, 1 - daysPassed * 0.02)
+
   return (
-    <>
+    <div style={{ opacity }}>
       <Navbar />
       <Hero />
       <About />
@@ -24,7 +29,7 @@ function App() {
       <Contact />
       <Footer />
       <WhatsAppFloat />
-    </>
+    </div>
   )
 }
 

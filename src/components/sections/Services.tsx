@@ -36,7 +36,7 @@ const services: { icon: LucideIcon; title: string; desc: string; items: string[]
     icon: Lock,
     title: "Seguridad & Gestión",
     desc: "Protección integral con las mejores prácticas del mercado.",
-    items: ["Auditoría de redes", "Gestión de proyectos", "Confidencialidad de datos", "Administración de redes"],
+    items: ["Auditoría de redes", "Gestión de proyectos", "Confidencialidad de datos", "SOC administrado", "Análisis de postura en ciberseguridad"],
   },
 ]
 

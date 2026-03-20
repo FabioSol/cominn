@@ -49,7 +49,7 @@ export function Contact() {
             <div className="w-12 h-12 rounded-xl bg-g50 flex items-center justify-center border border-g200"><Mail className="text-accent" size={20} /></div>
             <div>
               <div className="text-xs text-g400 font-medium">Email</div>
-              <div className="text-[15px] text-g800 font-semibold">contacto@cominn.mx</div>
+              <div className="text-[15px] text-g800 font-semibold">info@cominn.mx</div>
             </div>
           </div>
           <div className="flex items-center gap-4 mb-5">
@@ -71,9 +71,6 @@ export function Contact() {
             <h4 className="font-bold text-g800 text-sm mb-4 flex items-center gap-2"><MapPin className="text-accent" size={16} /> Oficinas</h4>
             <p className="text-g500 text-[13px] leading-relaxed mb-3">
               <strong className="text-g700">Jalisco:</strong> Padre Xavier Scheifler 759, Parques del Bosque, 45609, Tlaquepaque.
-            </p>
-            <p className="text-g500 text-[13px] leading-relaxed">
-              <strong className="text-g700">CDMX:</strong> Campo Cobo 43, San Antonio, 02720, Azcapotzalco.
             </p>
           </div>
         </div>

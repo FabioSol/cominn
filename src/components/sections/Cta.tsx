@@ -34,7 +34,7 @@ export function Cta() {
             WhatsApp directo
           </a>
           <a
-            href="mailto:contacto@cominn.mx"
+            href="mailto:info@cominn.mx"
             className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold bg-white/[0.06] text-white border border-white/12 hover:bg-white/12 hover:border-white/25 hover:-translate-y-0.5 transition-all"
           >
             <Mail size={18} />

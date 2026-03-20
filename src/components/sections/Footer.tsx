@@ -31,7 +31,7 @@ export function Footer() {
         <div className="flex justify-between items-center pt-6 flex-wrap gap-4 max-md:flex-col max-md:text-center">
           <span className="text-g500 text-[13px]">© 2025 COMINN — Comunicación e Innovación SAS de CV.</span>
           <div>
-            <a href="mailto:contacto@cominn.mx" className="text-g500 text-[13px] transition-colors hover:text-cyan">contacto@cominn.mx</a>
+            <a href="mailto:info@cominn.mx" className="text-g500 text-[13px] transition-colors hover:text-cyan">info@cominn.mx</a>
             <span className="text-g600 mx-2">|</span>
             <a href="tel:+523335276676" className="text-g500 text-[13px] transition-colors hover:text-cyan">33-3352-7676</a>
           </div>
