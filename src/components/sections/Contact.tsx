@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Mail, Phone, Globe, MapPin } from "lucide-react"
 
-const WA_NUMBER = "523313278813"
+const WA_NUMBER = "523333527676"
 
 export function Contact() {
   const [form, setForm] = useState({

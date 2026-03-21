@@ -1,7 +1,7 @@
 export function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/523313278813"
+      href="https://wa.me/523333527676"
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 w-[62px] h-[62px] rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_4px_20px_rgba(37,211,102,0.4)] z-[1000] transition-all hover:scale-[1.12] cursor-pointer"

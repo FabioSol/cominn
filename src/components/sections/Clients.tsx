@@ -56,10 +56,9 @@ export function Clients() {
   return (
     <section id="clientes" className="py-[120px] max-md:py-20 bg-g50 overflow-hidden">
       <div className="text-center max-w-[640px] mx-auto mb-16">
-        <div className="text-accent text-sm font-semibold uppercase tracking-[0.08em]">Experiencia</div>
         <h2 className="text-[32px] max-md:text-[26px] font-extrabold leading-[1.15] mt-4 tracking-tight">
-          Lo que nos distingue es la experiencia de nuestra gente,
-          sumamos años de experiencia en cuentas como:
+          Lo que nos distingue es el profesionalismo de nuestra gente,
+          sumando años de experiencia en cuentas como:
         </h2>
       </div>
 

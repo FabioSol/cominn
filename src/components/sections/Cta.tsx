@@ -23,7 +23,7 @@ export function Cta() {
         </p>
         <div className="flex justify-center gap-4 flex-wrap">
           <a
-            href="https://wa.me/523313278813"
+            href="https://wa.me/523333527676"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold bg-[#25D366] text-white shadow-[0_4px_15px_rgba(37,211,102,0.25)] hover:bg-[#20C05C] hover:-translate-y-[3px] hover:shadow-[0_12px_30px_rgba(37,211,102,0.4)] transition-all"
